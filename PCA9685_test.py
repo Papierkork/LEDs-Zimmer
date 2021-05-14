@@ -33,7 +33,7 @@ Colours = ["Red", "Green", "Blue", "White" ]
 #led_channel2 = pca.channels[8]
 #led_channel2.duty_cycle = i
 CurrentGroup = 0
-CurrentCoulour = 0
+CurrentColour = 0
 
 try:
     while True:
@@ -44,12 +44,12 @@ try:
         # print(c)
 
         if c == curses.KEY_UP:
-            ListLedValues[CurrentGroup][CurrentCoulour] += 1
-            ListLedValues[CurrentGroup][CurrentCoulour]  = min(255, ListLedValues[CurrentGroup][CurrentCoulour])
+            ListLedValues[CurrentGroup][CurrentColour] += 1
+            ListLedValues[CurrentGroup][CurrentColour]  = min(255, ListLedValues[CurrentGroup][CurrentColour])
 
         elif c == curses.KEY_DOWN:
-            ListLedValues[CurrentGroup][CurrentCoulour] -= 1
-            ListLedValues[CurrentGroup][CurrentCoulour]  = max(0, ListLedValues[CurrentGroup][CurrentCoulour])
+            ListLedValues[CurrentGroup][CurrentColour] -= 1
+            ListLedValues[CurrentGroup][CurrentColour]  = max(0, ListLedValues[CurrentGroup][CurrentColour])
 
         elif str.isdigit(chr(c)):
             CurrentGroup = int(chr(c))-1
@@ -72,7 +72,7 @@ try:
             stdscr.addstr(i, 0, f"{Colours[i]:<6}: {ListLedValues[CurrentGroup][i]:<10}, {i:<3}")
         stdscr.addstr(6, 0, f"Gruppe: {CurrentGroup+1:<2}")
         Group = ListLEDs[CurrentGroup]
-        Group[0].channels[Group[1][CurrentCoulour]].duty_cycle = int(2**(ListLedValues[CurrentGroup][CurrentCoulour]/16))
+        Group[0].channels[Group[1][CurrentColour]].duty_cycle = int(2**(ListLedValues[CurrentGroup][CurrentColour]/16))
 
 
 except KeyboardInterrupt:
