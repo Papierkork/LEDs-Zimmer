@@ -1,3 +1,7 @@
 PWM Dimming LEDs Zimmer 510
 
-test
+
+Dependencies:
+adafruit PCA9685 library
+i2c
+
