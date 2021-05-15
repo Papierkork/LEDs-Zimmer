@@ -56,16 +56,16 @@ try:
             CurrentGroup = min(CurrentGroup, len(ListLEDs)-1)
 
         elif c == ord('r'):
-            CurrentCoulour = 0
+            CurrentColour = 0
 
         elif c == ord ('g'):
-            CurrentCoulour = 1
+            CurrentColour = 1
 
         elif c == ord ('b'):
-            CurrentCoulour = 2
+            CurrentColour = 2
 
         elif c == ord ('w'):
-            CurrentCoulour = 3
+            CurrentColour = 3
 
 #        y = 2**(i/16.0)
         for i in range(4):
