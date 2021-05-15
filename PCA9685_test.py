@@ -29,11 +29,14 @@ pca.frequency = 1000
 
 
 Colours = ["Red", "Green", "Blue", "White" ]
-#led_channel1 = pca.channels[0]
-#led_channel2 = pca.channels[8]
-#led_channel2.duty_cycle = i
 CurrentGroup = 0
 CurrentColour = 0
+
+for i in range(len(ListLEDs)):
+    PreGroup = ListLEDs[i]
+    for k in range(len(ListLedValues)):
+        PreGroup[0].channels[PreGroup[1][k]].duty_cycle = ListLedValues[i][k]
+
 
 try:
     while True:
@@ -67,7 +70,6 @@ try:
         elif c == ord ('w'):
             CurrentColour = 3
 
-#        y = 2**(i/16.0)
         for i in range(4):
             stdscr.addstr(i, 0, f"{Colours[i]:<6}: {ListLedValues[CurrentGroup][i]:<10}, {i:<3}")
         stdscr.addstr(6, 0, f"Gruppe: {CurrentGroup+1:<2}")
@@ -81,5 +83,4 @@ except KeyboardInterrupt:
 curses.nocbreak()
 stdscr.keypad(False)
 curses.echo()
-#led_channel2.duty_cycle = 0
 curses.endwin()
