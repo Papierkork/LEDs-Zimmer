@@ -20,10 +20,16 @@ ListLEDs = [
     (pca, [12, 13, 14, 15])
 ]
 
+
 ListLedValues = []
+
 for i in range (len(ListLEDs)):
     ListLedValues.append([0, 0, 0, 0])
 
+ListLedValues12Bit = []
+
+for i in range(len(ListLEDs)):
+    ListLedValues12Bit.append([0, 0, 0, 0])
 
 pca.frequency = 1000
 
@@ -70,11 +76,22 @@ try:
         elif c == ord ('w'):
             CurrentColour = 3
 
+        ListLedValues12Bit[CurrentGroup][CurrentColour] = int(30*(1.0195**(ListLedValues[CurrentGroup][CurrentColour]))+50)
+
+        if ListLedValues[CurrentGroup][CurrentColour] == 0:
+
+                ListLedValues12Bit[CurrentGroup][CurrentColour] = 0
+
+
         for i in range(4):
-            stdscr.addstr(i, 0, f"{Colours[i]:<6}: {ListLedValues[CurrentGroup][i]:<10}, {i:<3}")
+
+                stdscr.addstr(i, 0, f"{Colours[i]:<6}: {ListLedValues[CurrentGroup][i]:<10}, {i:<3}, {'12-bit-Wert:':<15}, {ListLedValues12Bit[CurrentGroup][i]:<4}")
+
         stdscr.addstr(6, 0, f"Gruppe: {CurrentGroup+1:<2}")
         Group = ListLEDs[CurrentGroup]
-        Group[0].channels[Group[1][CurrentColour]].duty_cycle = int(2**(ListLedValues[CurrentGroup][CurrentColour]/16))
+        Group[0].channels[Group[1][CurrentColour]].duty_cycle = ListLedValues12Bit[CurrentGroup][CurrentColour]
+        #int(2**(ListLedValues[CurrentGroup][CurrentColour]/16))
+
 
 
 except KeyboardInterrupt:
