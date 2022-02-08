@@ -45,16 +45,42 @@ for i in range(len(ListLEDs)*4):
         pca.channels[i].duty_cycle = 0
 
 
-def LEDSetFunc(r, g, b, w, gruppe):
+Speicherplaetze = [
+    [0, 0, 0, 0],
+    [0, 0, 0, 0],
+    [0, 0, 0, 0],
+    [0, 0, 0, 0]
+]
 
-    ListLedValues[gruppe][0] = r
-    ListLedValues[gruppe][1] = g
-    ListLedValues[gruppe][2] = b
-    ListLedValues[gruppe][3] = w
 
-    print(ListLedValues)
 
-    for k in range(gruppe+1):
+
+def LEDSetFunc(r, g, b, w, gruppe, speicheraufruf):
+
+    if(gruppe == 1000):
+
+        return()
+    else:
+
+        if(speicheraufruf == 1000):
+
+            ListLedValues[gruppe][0] = r
+            ListLedValues[gruppe][1] = g
+            ListLedValues[gruppe][2] = b
+            ListLedValues[gruppe][3] = w
+
+        else:
+
+            ListLedValues[gruppe][0] = Speicherplaetze[speicheraufruf][0]
+            ListLedValues[gruppe][1] = Speicherplaetze[speicheraufruf][1]
+            ListLedValues[gruppe][2] = Speicherplaetze[speicheraufruf][2]
+            ListLedValues[gruppe][3] = Speicherplaetze[speicheraufruf][3]
+
+
+
+        print("LEDValues:", ListLedValues)
+
+        for k in range(gruppe+1):
  #       for i in range(4):
          #   ListLedValues12Bit[k][i] = int(101*(1.015**(ListLedValues[k][i]))-20)
 
@@ -62,15 +88,29 @@ def LEDSetFunc(r, g, b, w, gruppe):
          #       ListLedValues12Bit[k][i] = 0
 
          #   print(ListLedValues12Bit)
-        Group = ListLEDs[k]
-        pca.channels[Group[1][0]].duty_cycle = ListLedValues[k][0]
-        pca.channels[Group[1][1]].duty_cycle = ListLedValues[k][1]
-        pca.channels[Group[1][2]].duty_cycle = ListLedValues[k][2]
-        pca.channels[Group[1][3]].duty_cycle = ListLedValues[k][3]
-        print(pca.channels[Group[1][0]].duty_cycle)
-        print(pca.channels[Group[1][1]].duty_cycle)
-        print(pca.channels[Group[1][2]].duty_cycle)
-        print(pca.channels[Group[1][3]].duty_cycle)
+            Group = ListLEDs[k]
+            pca.channels[Group[1][0]].duty_cycle = ListLedValues[k][0]
+            pca.channels[Group[1][1]].duty_cycle = ListLedValues[k][1]
+            pca.channels[Group[1][2]].duty_cycle = ListLedValues[k][2]
+            pca.channels[Group[1][3]].duty_cycle = ListLedValues[k][3]
+            print(pca.channels[Group[1][0]].duty_cycle)
+            print(pca.channels[Group[1][1]].duty_cycle)
+            print(pca.channels[Group[1][2]].duty_cycle)
+            print(pca.channels[Group[1][3]].duty_cycle)
+
+def LEDStoreFunc(r, g, b, w, speicherplatz):
+
+    if(speicherplatz == 1000):
+
+        return()
+
+    else:
+        Speicherplaetze[speicherplatz][0] = r
+        Speicherplaetze[speicherplatz][1] = g
+        Speicherplaetze[speicherplatz][2] = b
+        Speicherplaetze[speicherplatz][3] = w
+
+        print("Speicherplaetze:", Speicherplaetze )
 
 
 
@@ -90,10 +130,26 @@ def hello_world():
 
 
 def query(  ):
+#   print("Speicherplatz:". int(request.form['Speicherplatz']))
+ #  if(int(request.form['Speicherplatz']) == 0 or 1 or 2 or 3):
+        LEDStoreFunc(int(request.form['rot']), int(request.form['gruen']), int(request.form['blau']), int(request.form['weiss']), int(request.form['Speicherplatz']))
+       # print("Speichern ausgelöst")
 
-   LEDSetFunc(int(request.form['rot']), int(request.form['gruen']), int(request.form['blau']), int(request.form['weiss']), int(request.form['Gruppe']))
-   print(request.form)
-   return redirect(url_for("hello_world"))
+#   if(int(request.form['Gruppe']) == 0 or 1 or 2 or 3):
+        LEDSetFunc(int(request.form['rot']), int(request.form['gruen']), int(request.form['blau']), int(request.form['weiss']), int(request.form['Gruppe']), int(request.form['Speicheraufruf']))
+       # print("direkt Schreiben ausgelöst")
+
+#   elif(int(request.form[Gruppe]) == 1000):
+        return redirect(url_for("hello_world"))
+
+
+ #  return redirect(url_for("hello_world"))
+
+
+
+
+#  print(request.form)
+ # return redirect(url_for("hello_world"))
 
 
 app.run(host='0.0.0.0')
