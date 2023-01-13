@@ -6,6 +6,7 @@ from flask import Flask, render_template, request, redirect, url_for
 import threading
 import logging
 import time
+import csv
 
 log = logging.getLogger('werkzeug')
 log.disabled = 1
@@ -45,14 +46,21 @@ for i in range(len(ListLEDs)*4):
         pca.channels[i].duty_cycle = 0
 
 
-Speicherplaetze = [
-    [0, 0, 0, 0],
-    [0, 0, 0, 0],
-    [0, 0, 0, 0],
-    [0, 0, 0, 0]
-]
+Speicherplaetze = []
 
 
+with open('LED_Vals.csv') as file:
+
+    csvreader = csv.reader(file)
+    header_Speicherplaetze = next(csvreader)
+    for row in csvreader:
+        Speicherplaetze.append(row)
+
+for i in range (len(Speicherplaetze)):
+    for k in range (len(Speicherplaetze[1])):
+        Speicherplaetze[i][k] = int(Speicherplaetze[i][k])
+
+print(Speicherplaetze)
 
 
 def LEDSetFunc(r, g, b, w, gruppe, speicheraufruf):
@@ -110,8 +118,13 @@ def LEDStoreFunc(r, g, b, w, speicherplatz):
         Speicherplaetze[speicherplatz][2] = b
         Speicherplaetze[speicherplatz][3] = w
 
-        print("Speicherplaetze:", Speicherplaetze )
+        with open('LED_Vals.csv', 'w') as file:
 
+            csvwriter = csv.writer(file)
+            csvwriter.writerow(header_Speicherplaetze)
+            csvwriter.writerows(Speicherplaetze)
+
+        print("Speicherplaetze:", Speicherplaetze )
 
 
 
