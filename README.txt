@@ -1,7 +1,24 @@
-PWM Dimming LEDs Zimmer 510
+PWM Dimming LEDs generalized
 
 
 Dependencies:
 adafruit PCA9685 library
-i2c
+circuitpython with blinka
 flask
+
+Configure by editing config.csv
+form: 
+group,mode,count,
+a,x,y
+a,x,y
+...
+
+with:   a ... number of LED group (0-3 (30.09.23))
+        x ... either SK6812 or PCA9685
+        y ... is count of LEDs in case of adressable LEDs
+
+Config:
+Disable Audio output from RPi when using i2c LED strips
+https://blog.h7d.de/2017/11/22/led-streifen-mit-sk6812-fuer-hintergrundbeleuchtung/
+
+
