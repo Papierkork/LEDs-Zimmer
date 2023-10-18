@@ -8,34 +8,57 @@ import threading
 import time
 import csv
 
+# Configure by editing config.csv
+# form: 
+# group,mode,count,
+# a,x,y
+# a,x,y
+# ...
+
+# with:   a ... number of LED group (limited to 0-3 (30.09.23))
+#         x ... either SK6812 or PCA9685
+#         y ... is count of LEDs in case of adressable LEDs
+
+# NeoPixels must be connected to D10, D12, D18 or D21 to work.
+pixel_pin = board.D18
+# The order of the pixel colors - RGB or GRB. Some NeoPixels have red and green reversed!
+# For RGBW NeoPixels, simply change the ORDER to RGBW or GRBW.
+ORDER = neopixel.GRBW
 i2c = 0
 pca = 0
 pixels = 0
 ListLEDs = []
-groups = []
+groups = [] # list of lists with entries of form: [group_ID, LED_type, LED_count]
+pixels = []
 with open('config.csv') as config:
-
     csvreader = csv.reader(config)
+    #print(csvreader)
     header_config = next(csvreader)
+    #print(header_config)
     i = 0
     for row in csvreader:
-        groups.append(i)
-        i = i+1
+        #print(F"recent row: {row}")
         if row[1] == 'SK6812':
+            groups.append([row[1], int(row[2])])
             group = []
-            for i in range(int(csvreader[1])):
+            for i in range(int(row[2])):
                 group.append([0,0,0,0])
             ListLEDs.append(group)
+            pixels.append(neopixel.NeoPixel(
+                pixel_pin, int(row[2]), auto_write=False, pixel_order=ORDER
+            ))
+
         if row[1] == 'PCA9685':
-            ListLEDs.append([[0,0,0,0]])
-            
+            groups.append([row[1], int(row[2])])
+            ListLEDs.append([[0,0,0,0]])         
             i2c = busio.I2C(board.SCL, board.SDA)
             pca = adafruit_pca9685.PCA9685(i2c)
             pca.frequency = 1000
-            pca.channels[0].duty_cycle = 65535
+            for i in range(len(pca.channels)):
+                pca.channels[i*4].duty_cycle = 65535
             time.sleep(2)
             
-            for i in range(len(ListLEDs)*4):
+            for i in range(len(pca.channels)):
                 pca.channels[i].duty_cycle = 0
 
 
