@@ -21,4 +21,8 @@ Config:
 Disable Audio output from RPi when using i2c LED strips
 https://blog.h7d.de/2017/11/22/led-streifen-mit-sk6812-fuer-hintergrundbeleuchtung/
 
+Add flaskLEDwebserver.service in /etc/systemd/system/ and activate with
+sudo sysctl enable flaskLEDwebserver.service
 
+start with sudo sysctl start flaskLEDwebserver.service
+check with sysctl status flaskLEDwebserver.service

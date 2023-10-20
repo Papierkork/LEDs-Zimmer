@@ -1,0 +1,11 @@
+[Unit]
+Description = Webserver for Controlling LED lights
+After = network.target
+
+[Service]
+WorkingDirectory = /home/pi/LEDsZimmer/
+ExecStart = /usr/bin/python3 /home/pi/LEDsZimmer/RGBW_multiled_controller.py
+Restart = always
+
+[Install]
+WantedBy = multi-user.target

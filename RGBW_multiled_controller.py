@@ -10,7 +10,7 @@ import csv
 import numpy as np
 
 # Configure by editing config.csv
-# form: 
+# form:
 # group,mode,count,
 # a,x,y
 # a,x,y
@@ -50,21 +50,21 @@ with open('config.csv') as config:
             ListLEDs.append(group)
             pixel_count = pixel_count + int(row[2])
             sk_count = sk_count +1
-            
+
         if row[1] == 'PCA9685':
             groups.append([row[1], int(row[2]), pca_count])
-            ListLEDs.append([[0,0,0,0]])         
+            ListLEDs.append([[0,0,0,0]])
             i2c = busio.I2C(board.SCL, board.SDA)
             pca = adafruit_pca9685.PCA9685(i2c)
             pca.frequency = 1000
             pca_count = pca_count + 1
 
 pixels=neopixel.NeoPixel(pixel_pin, pixel_count, auto_write=False,
-                         pixel_order=ORDER)    
-        
+                         pixel_order=ORDER)
+
 # for i in range(len(pca.channels)):
 #    pca.channels[i*4].duty_cycle = 65535
-pixels.fill((255,0,0,0)) 
+pixels.fill((255,0,0,0))
 pixels.show()
 time.sleep(2)
 pixels.fill((0,0,0,0))
@@ -72,7 +72,7 @@ pixels.show()
 #for i in range(len(pca.channels)):
 #    pca.channels[i].duty_cycle = 0
 
-        
+
 Speicherplaetze = []
 
 with open('LED_Vals.csv') as file:
@@ -85,12 +85,12 @@ for i in range (len(Speicherplaetze)):
     for k in range (len(Speicherplaetze[1])):
         Speicherplaetze[i][k] = int(Speicherplaetze[i][k])
 
-print(Speicherplaetze)
+#print(Speicherplaetze)
 
 
 def LEDSetFunc(r, g, b, w, gruppe, speicheraufruf):
-    print(F"r:{r}, g:{g}, b:{b}, w:{w}")
-    print(F"Gruppe: {gruppe}")
+ #   print(F"r:{r}, g:{g}, b:{b}, w:{w}")
+  #  print(F"Gruppe: {gruppe}")
     if(gruppe == 1000):
         return()
     else:
@@ -99,14 +99,14 @@ def LEDSetFunc(r, g, b, w, gruppe, speicheraufruf):
                 ListLEDs[gruppe][i][0] = r
                 ListLEDs[gruppe][i][1] = g
                 ListLEDs[gruppe][i][2] = b
-                ListLEDs[gruppe][i][3] = w   
+                ListLEDs[gruppe][i][3] = w
         else:
             for i in range(len(ListLEDs[gruppe])):
                 ListLEDs[gruppe][i][0] = Speicherplaetze[speicheraufruf][0]
                 ListLEDs[gruppe][i][1] = Speicherplaetze[speicheraufruf][1]
                 ListLEDs[gruppe][i][2] = Speicherplaetze[speicheraufruf][2]
                 ListLEDs[gruppe][i][3] = Speicherplaetze[speicheraufruf][3]
-        print(ListLEDs) 
+   #     print(ListLEDs)
         for k in range(len(ListLEDs)):
             GroupVals = ListLEDs[k]
             Group = groups[k]
@@ -116,13 +116,13 @@ def LEDSetFunc(r, g, b, w, gruppe, speicheraufruf):
                 pca.channels[2+Group[2]*4].duty_cycle = GroupVals[2]
                 pca.channels[3+Group[2]*4].duty_cycle = GroupVals[3]
             if 'SK6812' in Group[0]:
-                print(F"Start LED: {Group[3]}")
-                print(GroupVals)
-                print(GroupVals[0][0])
+   #             print(F"Start LED: {Group[3]}")
+    #            print(GroupVals)
+     #           print(GroupVals[0][0])
                 for i in range(len(GroupVals)):
                     pixels[i+Group[3]] = (GroupVals[i][0],GroupVals[i][1],
-                                          GroupVals[i][2],GroupVals[i][3])   
-                pixels.show()    
+                                          GroupVals[i][2],GroupVals[i][3])
+                pixels.show()
 
 def LEDStoreFunc(r, g, b, w, speicherplatz):
 
