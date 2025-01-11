@@ -38,7 +38,7 @@ pixels = 0
 ListLEDs = []
 groups = [] # list of lists with entries of form: [group_ID, LED_type, LED_count]
 pixels = []
-LEDs_on = False #flag if any LEDs are on
+LEDs_on #flag if any LEDs are on
 with open('config.csv') as config:
     csvreader = csv.reader(config)
     #print(csvreader)
