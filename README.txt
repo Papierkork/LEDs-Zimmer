@@ -5,6 +5,7 @@ Dependencies:
 adafruit PCA9685 library
 circuitpython with blinka
 flask
+neopixel
 
 Configure by editing config.csv
 form: 
