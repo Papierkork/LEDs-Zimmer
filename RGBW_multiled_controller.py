@@ -102,7 +102,7 @@ def button_pressed_callback(channel):
         return    
     if (LEDs_on == False):
         for i in range(len(groups)):
-            LEDSetFunc(0,0,0,0,i,1)
+            LEDSetFunc(0,0,0,0,i,0)
         return     
 GPIO.add_event_detect(BUTTON_GPIO, GPIO.FALLING, 
     callback=button_pressed_callback, bouncetime=100)   
@@ -124,6 +124,7 @@ def LEDSetFunc(r, g, b, w, gruppe, speicheraufruf):
                 ListLEDs[gruppe][i][1] = g
                 ListLEDs[gruppe][i][2] = b
                 ListLEDs[gruppe][i][3] = w
+            print("Manual colors LEDs_on flag:" LEDs_on)
         else:
             if (Speicherplaetze[speicheraufruf][0] != 0 or Speicherplaetze[speicheraufruf][1] != 0 or 
             Speicherplaetze[speicheraufruf][2] != 0 or Speicherplaetze[speicheraufruf][3] != 0):
@@ -135,7 +136,8 @@ def LEDSetFunc(r, g, b, w, gruppe, speicheraufruf):
                 ListLEDs[gruppe][i][1] = Speicherplaetze[speicheraufruf][1]
                 ListLEDs[gruppe][i][2] = Speicherplaetze[speicheraufruf][2]
                 ListLEDs[gruppe][i][3] = Speicherplaetze[speicheraufruf][3]
-   #     print(ListLEDs)
+            print("Storage recalled LEDs_on flag:" LEDs_on)     
+        #print(ListLEDs)
         for k in range(len(ListLEDs)):
             GroupVals = ListLEDs[k]
             Group = groups[k]
