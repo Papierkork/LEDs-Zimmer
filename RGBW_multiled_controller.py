@@ -13,8 +13,7 @@ import RPi.GPIO as GPIO
 BUTTON_GPIO = 17
 GPIO.setmode(GPIO.BCM)
 GPIO.setup(BUTTON_GPIO, GPIO.IN, pull_up_down=GPIO.PUD_UP)
-GPIO.add_event_detect(BUTTON_GPIO, GPIO.FALLING, 
-    callback=button_pressed_callback, bouncetime=100)
+
 
 # Configure by editing config.csv
 # form:
@@ -105,7 +104,8 @@ def button_pressed_callback(channel):
         for i in range(len(groups)):
             LEDSetFunc(0,0,0,0,i,1)
         return     
-    
+GPIO.add_event_detect(BUTTON_GPIO, GPIO.FALLING, 
+    callback=button_pressed_callback, bouncetime=100)   
  
 #Sets LED Values    
 def LEDSetFunc(r, g, b, w, gruppe, speicheraufruf):
