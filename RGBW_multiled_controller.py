@@ -100,7 +100,7 @@ def button_pressed_callback(channel):
         for i in range(len(groups)):
             LEDSetFunc(0,0,0,0,i,1000)
         return    
-    if (LEDs_on == False):
+    elif (LEDs_on == False):
         for i in range(len(groups)):
             LEDSetFunc(0,0,0,0,i,0)
         return     
