@@ -38,7 +38,7 @@ pixels = 0
 ListLEDs = []
 groups = [] # list of lists with entries of form: [group_ID, LED_type, LED_count]
 pixels = []
-LEDs_on #flag if any LEDs are on
+LEDs_on = False #flag if any LEDs are on
 with open('config.csv') as config:
     csvreader = csv.reader(config)
     #print(csvreader)
@@ -96,6 +96,7 @@ for i in range (len(Speicherplaetze)):
 #Button usage 
 
 def button_pressed_callback(channel):
+    global LEDs_on
     print(f'Button pressed, LED state: {LEDs_on}')
     if (LEDs_on == True): #Turn off if LEDs are on
         for i in range(len(groups)):
@@ -110,6 +111,7 @@ GPIO.add_event_detect(BUTTON_GPIO, GPIO.FALLING,
  
 #Sets LED Values    
 def LEDSetFunc(r, g, b, w, gruppe, speicheraufruf):
+    global LEDs_on
  #   print(F"r:{r}, g:{g}, b:{b}, w:{w}")
   #  print(F"Gruppe: {gruppe}")
     if(gruppe == 1000):
