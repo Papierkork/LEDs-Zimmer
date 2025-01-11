@@ -8,6 +8,13 @@ import threading
 import time
 import csv
 import numpy as np
+import RPi.GPIO as GPIO
+
+BUTTON_GPIO = 17
+GPIO.setmode(GPIO.BCM)
+GPIO.setup(BUTTON_GPIO, GPIO.IN, pull_up_down=GPIO.PUD_UP)
+GPIO.add_event_detect(BUTTON_GPIO, GPIO.FALLING, 
+    callback=button_pressed_callback, bouncetime=100)
 
 # Configure by editing config.csv
 # form:
@@ -32,6 +39,7 @@ pixels = 0
 ListLEDs = []
 groups = [] # list of lists with entries of form: [group_ID, LED_type, LED_count]
 pixels = []
+LEDs_on = False #flag if any LEDs are on
 with open('config.csv') as config:
     csvreader = csv.reader(config)
     #print(csvreader)
@@ -86,8 +94,20 @@ for i in range (len(Speicherplaetze)):
         Speicherplaetze[i][k] = int(Speicherplaetze[i][k])
 
 #print(Speicherplaetze)
+#Button usage 
 
-
+def button_pressed_callback(channel):
+    if (LEDs_on == True):
+        for i in range(len(groups)):
+            LEDSetFunc(0,0,0,0,i,1000)
+        return    
+    if (LEDs_on == False):
+        for i in range(len(groups)):
+            LEDSetFunc(0,0,0,0,i,1)
+        return     
+    
+ 
+#Sets LED Values    
 def LEDSetFunc(r, g, b, w, gruppe, speicheraufruf):
  #   print(F"r:{r}, g:{g}, b:{b}, w:{w}")
   #  print(F"Gruppe: {gruppe}")
@@ -95,12 +115,21 @@ def LEDSetFunc(r, g, b, w, gruppe, speicheraufruf):
         return()
     else:
         if(speicheraufruf == 1000):
+            if (r != 0 or g != 0 or b != 0 or w != 0):
+                LEDs_on = True
+            else:
+                LEDs_on = False    
             for i in range(len(ListLEDs[gruppe])):
                 ListLEDs[gruppe][i][0] = r
                 ListLEDs[gruppe][i][1] = g
                 ListLEDs[gruppe][i][2] = b
                 ListLEDs[gruppe][i][3] = w
         else:
+            if (Speicherplaetze[speicheraufruf][0] != 0 or Speicherplaetze[speicheraufruf][1] != 0 or 
+            Speicherplaetze[speicheraufruf][2] != 0 or Speicherplaetze[speicheraufruf][3] != 0):
+                LEDs_on = True
+            else:
+                LEDs_on = False    
             for i in range(len(ListLEDs[gruppe])):
                 ListLEDs[gruppe][i][0] = Speicherplaetze[speicheraufruf][0]
                 ListLEDs[gruppe][i][1] = Speicherplaetze[speicheraufruf][1]
