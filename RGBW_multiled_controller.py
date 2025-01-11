@@ -96,6 +96,7 @@ for i in range (len(Speicherplaetze)):
 #Button usage 
 
 def button_pressed_callback(channel):
+    print(f'Button pressed, LED state: {LEDs_on}')
     if (LEDs_on == True):
         for i in range(len(groups)):
             LEDSetFunc(0,0,0,0,i,1000)
