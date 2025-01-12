@@ -94,7 +94,7 @@ for i in range (len(Speicherplaetze)):
 
 #print(Speicherplaetze)
 #Button usage 
-def button_verification_callback()
+def button_verification_callback():
     global LEDs_on
     if (GPIO.input(BUTTON_GPIO) == 0):
         print(f'Button pressed, LED state: {LEDs_on}')
