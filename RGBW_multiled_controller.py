@@ -94,18 +94,21 @@ for i in range (len(Speicherplaetze)):
 
 #print(Speicherplaetze)
 #Button usage 
-
-def button_pressed_callback(channel):
+def button_verification_callback()
     global LEDs_on
-    print(f'Button pressed, LED state: {LEDs_on}')
-    if (LEDs_on == True): #Turn off if LEDs are on
-        for i in range(len(groups)):
-            LEDSetFunc(0,0,0,0,i,1000)
-        return    
-    elif (LEDs_on == False): #Turn on if LEDs are off
-        for i in range(len(groups)):
-            LEDSetFunc(0,0,0,0,i,0)
-        return     
+    if (GPIO.input(BUTTON_GPIO) == 0):
+        print(f'Button pressed, LED state: {LEDs_on}')
+        if (LEDs_on == True): #Turn off if LEDs are on
+            for i in range(len(groups)):
+                LEDSetFunc(0,0,0,0,i,1000)
+            return    
+        elif (LEDs_on == False): #Turn on if LEDs are off
+            for i in range(len(groups)):
+                LEDSetFunc(0,0,0,0,i,0)
+            return     
+def button_pressed_callback(channel):
+    t = threading.Timer(30e-03, button_verification_callback)
+    t.start()
 GPIO.add_event_detect(BUTTON_GPIO, GPIO.FALLING, 
     callback=button_pressed_callback, bouncetime=100)   
  
