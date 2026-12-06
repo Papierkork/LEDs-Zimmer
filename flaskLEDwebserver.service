@@ -3,8 +3,8 @@ Description = Webserver for Controlling LED lights
 After = network.target
 
 [Service]
-WorkingDirectory = /home/pi/LEDsZimmer/
-ExecStart = /usr/bin/python3 /home/pi/LEDsZimmer/RGBW_multiled_controller.py
+WorkingDirectory = /home/hans/LEDsZimmer/LEDs-Zimmer/
+ExecStart = /usr/bin/python3 /home/hans/LEDsZimmer/LEDs-Zimmer/RGBW_multiled_controller.py
 Restart = always
 
 [Install]
