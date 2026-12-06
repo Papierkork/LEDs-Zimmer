@@ -68,10 +68,12 @@
         dragging = true;
         wheel.setPointerCapture(e.pointerId);
         setColorFromWheel(e.clientX, e.clientY);
+        scheduleSend();
     });
     wheel.addEventListener('pointermove', function (e) {
         if (dragging) {
             setColorFromWheel(e.clientX, e.clientY);
+            scheduleSend();
         }
     });
     wheel.addEventListener('pointerup', function () {
@@ -81,9 +83,9 @@
         dragging = false;
     });
 
-    // Live update: scrolling on the wheel sends the current color to the
-    // selected group without pressing submit. Storage stays on submit:
-    // Speicheraufruf/Speicherplatz are sent as 1000 (do nothing).
+    // Live update: moving the pointer or scrolling on the wheel sends the
+    // current color to the selected group without pressing submit. Storage
+    // stays on submit: Speicheraufruf/Speicherplatz are sent as 1000 (do nothing).
     var weiss = document.getElementById('weiß');
 
     function sendColorToGroup() {
@@ -106,12 +108,15 @@
         }).catch(function () { /* LED server unreachable, ignore */ });
     }
 
-    var scrollTimer = null;
+    var sendTimer = null;
+    function scheduleSend() {
+        if (sendTimer) {
+            clearTimeout(sendTimer);
+        }
+        sendTimer = setTimeout(sendColorToGroup, 150);
+    }
     wheel.addEventListener('wheel', function (e) {
         e.preventDefault();
-        if (scrollTimer) {
-            clearTimeout(scrollTimer);
-        }
-        scrollTimer = setTimeout(sendColorToGroup, 150);
+        scheduleSend();
     }, { passive: false });
 })();
