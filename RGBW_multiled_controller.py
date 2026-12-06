@@ -148,10 +148,11 @@ def LEDSetFunc(r, g, b, w, gruppe, speicheraufruf):
             GroupVals = ListLEDs[k]
             Group = groups[k]
             if 'PCA9685' in Group[0]:
-                pca.channels[0+Group[2]*4].duty_cycle = GroupVals[0]
-                pca.channels[1+Group[2]*4].duty_cycle = GroupVals[1]
-                pca.channels[2+Group[2]*4].duty_cycle = GroupVals[2]
-                pca.channels[3+Group[2]*4].duty_cycle = GroupVals[3]
+                # duty_cycle expects 0-65535, web UI sends 0-255 (255*257 = 65535)
+                pca.channels[0+Group[2]*4].duty_cycle = GroupVals[0][0] * 257
+                pca.channels[1+Group[2]*4].duty_cycle = GroupVals[0][1] * 257
+                pca.channels[2+Group[2]*4].duty_cycle = GroupVals[0][2] * 257
+                pca.channels[3+Group[2]*4].duty_cycle = GroupVals[0][3] * 257
             if 'SK6812' in Group[0]:
    #             print(F"Start LED: {Group[3]}")
     #            print(GroupVals)
