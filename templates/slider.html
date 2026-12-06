@@ -1,111 +1,82 @@
-<form method='POST'>   
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>LED Steuerung</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+<main>
+    <h1>LED Steuerung</h1>
 
+    <form method="POST">
 
-
-    <b>Rot</b>
-
-        <div class="slidecontainer">
-            
-            <input type="range" name="rot" min="0" max="255" value="0" class="slider" id="rot">
-
+        <div class="panel">
+            <b>Farbrad</b>
+            <div class="wheel-row">
+                <div id="colorwheel">
+                    <div id="wheel-indicator"></div>
+                </div>
+                <div>
+                    <div id="color-preview"></div>
+                    <div class="preview-label">Vorschau</div>
+                </div>
+            </div>
         </div>
 
+        <div class="panel">
+            <b>Rot</b>
+            <div class="slidecontainer">
+                <input type="range" name="rot" min="0" max="255" value="0" class="slider" id="rot">
+            </div>
 
-    <b>Grün</b>
+            <b>Grün</b>
+            <div class="slidecontainer">
+                <input type="range" name="gruen" min="0" max="255" value="0" class="slider" id="gruen">
+            </div>
 
-        <div class="slidecontainer">
-            
-            <input type="range" name="gruen" min="0" max="255" value="0" class="slider" id="gruen">
+            <b>Blau</b>
+            <div class="slidecontainer">
+                <input type="range" name="blau" min="0" max="255" value="0" class="slider" id="blau">
+            </div>
 
+            <b>Weiß</b>
+            <div class="slidecontainer">
+                <input type="range" name="weiss" min="0" max="255" value="0" class="slider" id="weiß">
+            </div>
         </div>
 
-
-    <b>Blau</b>
-
-        <div class="slidecontainer">
-            
-            <input type="range" name="blau" min="0" max="255" value="0" class="slider" id="blau">
-
-        </div>
-    
-        
-     <b>Weiß</b>
-
-        <div class="slidecontainer">
-            
-            <input type="range" name="weiss"  min="0" max="255" value="0" class="slider" id="weiß">
-
+        <div class="panel radio-group">
+            <b>Farbe aufrufen</b>
+            <div><label><input type="radio" name="Speicheraufruf" value="1000" checked> keinen Speicherplatz aufrufen</label></div>
+            <div><label><input type="radio" name="Speicheraufruf" value="0"> Speicher 1</label></div>
+            <div><label><input type="radio" name="Speicheraufruf" value="1"> Speicher 2</label></div>
+            <div><label><input type="radio" name="Speicheraufruf" value="2"> Speicher 3</label></div>
+            <div><label><input type="radio" name="Speicheraufruf" value="3"> Speicher 4</label></div>
         </div>
 
+        <div class="panel radio-group">
+            <b>Gruppe auswählen</b>
+            <div><label><input type="radio" name="Gruppe" value="1000" checked> die Farbe nicht schreiben</label></div>
+            <div><label><input type="radio" name="Gruppe" value="0"> Gruppe 1</label></div>
+            <div><label><input type="radio" name="Gruppe" value="1"> Gruppe 2</label></div>
+            <div><label><input type="radio" name="Gruppe" value="2"> Gruppe 3</label></div>
+            <div><label><input type="radio" name="Gruppe" value="3"> Gruppe 4</label></div>
+        </div>
 
-<!--   <input type="color" name="Farbe">     -->
-    <div>    
-     <br>
-     <b>Farbe aufrufen</b>
-     <br>
-     <b>keinen Speicherplatz aufrufen</b>
-     <input type="radio" name="Speicheraufruf"  value="1000" checked >
-     <br>
-     <b>Speicher 1</b>
-     <input type="radio" name="Speicheraufruf"  value="0">
-     <br>
-     <b>Speicher 2</b>
-     <input type="radio" name="Speicheraufruf"  value="1">
-     <br>
-     <b>Speicher 3</b>
-     <input type="radio" name="Speicheraufruf"  value="2">
-     <br>
-     <b>Speicher 4</b>
-     <input type="radio" name="Speicheraufruf"  value="3">
-        
-    <div/>   
-  
-    <div>    
-     <br>
-     <b>Gruppe auswählen</b>
-     <br>
-     <b>die Farbe nicht schreiben</b>
-     <input type="radio" name="Gruppe"  value="1000" checked >
-     <br>
-     <b>Gruppe 1</b>
-     <input type="radio" name="Gruppe"  value="0">
-     <br>
-     <b>Gruppe 2</b>
-     <input type="radio" name="Gruppe"  value="1">
-     <br>
-     <b>Gruppe 3</b>
-     <input type="radio" name="Gruppe"  value="2">
-     <br>
-     <b>Gruppe 4</b>
-     <input type="radio" name="Gruppe"  value="3">
-    
-    <div/>
- 
-    <div>    
-     <br>
-     <b>Farbe speichern</b>
-     <br>
-     <b>die Farbe nicht speichern</b>
-     <input type="radio" name="Speicherplatz"  value="1000" checked >
-     <br>
-     <b>Speicher 1</b>
-     <input type="radio" name="Speicherplatz"  value="0">
-     <br>
-     <b>Speicher 2</b>
-     <input type="radio" name="Speicherplatz"  value="1">
-     <br>
-     <b>Speicher 3</b>
-     <input type="radio" name="Speicherplatz"  value="2">
-     <br>
-     <b>Speicher 4</b>
-     <input type="radio" name="Speicherplatz"  value="3">
-        
-    <div/>   
-               
-        
+        <div class="panel radio-group">
+            <b>Farbe speichern</b>
+            <div><label><input type="radio" name="Speicherplatz" value="1000" checked> die Farbe nicht speichern</label></div>
+            <div><label><input type="radio" name="Speicherplatz" value="0"> Speicher 1</label></div>
+            <div><label><input type="radio" name="Speicherplatz" value="1"> Speicher 2</label></div>
+            <div><label><input type="radio" name="Speicherplatz" value="2"> Speicher 3</label></div>
+            <div><label><input type="radio" name="Speicherplatz" value="3"> Speicher 4</label></div>
+        </div>
+
         <input type="submit" value="submit">
-
-       
-
-
-</form>
+    </form>
+</main>
+<script src="{{ url_for('static', filename='colorwheel.js') }}"></script>
+</body>
+</html>
