@@ -80,4 +80,38 @@
     wheel.addEventListener('pointercancel', function () {
         dragging = false;
     });
+
+    // Live update: scrolling on the wheel sends the current color to the
+    // selected group without pressing submit. Storage stays on submit:
+    // Speicheraufruf/Speicherplatz are sent as 1000 (do nothing).
+    var weiss = document.getElementById('weiß');
+
+    function sendColorToGroup() {
+        var group = document.querySelector('input[name="Gruppe"]:checked');
+        if (!group || !weiss) {
+            return;
+        }
+        var body = new URLSearchParams({
+            rot: rot.value,
+            gruen: gruen.value,
+            blau: blau.value,
+            weiss: weiss.value,
+            Gruppe: group.value,
+            Speicheraufruf: '1000',
+            Speicherplatz: '1000'
+        });
+        fetch('/', {
+            method: 'POST',
+            body: body
+        }).catch(function () { /* LED server unreachable, ignore */ });
+    }
+
+    var scrollTimer = null;
+    wheel.addEventListener('wheel', function (e) {
+        e.preventDefault();
+        if (scrollTimer) {
+            clearTimeout(scrollTimer);
+        }
+        scrollTimer = setTimeout(sendColorToGroup, 150);
+    }, { passive: false });
 })();
