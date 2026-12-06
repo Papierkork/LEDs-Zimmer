@@ -43,7 +43,8 @@
         if (angle < 0) {
             angle += 360;
         }
-        var hue = angle;
+        // conic-gradient starts at 12 o'clock, atan2 measures 0 at 3 o'clock
+        var hue = (angle + 90) % 360;
         var sat = radius / (rect.width / 2);
 
         var rgb = hsvToRgb(hue, sat, 1);
